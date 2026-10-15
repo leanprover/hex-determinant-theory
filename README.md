@@ -1,10 +1,10 @@
-# hex-determinant-mathlib
+# hex-determinant-theory
 
 Part of [`hex`](https://github.com/kim-em/hex-dev), a computer algebra
 library for Lean 4. The aim is fast executable code, fully verified, built
 with spec-driven development.
 
-`hex-determinant-mathlib` is the Mathlib bridge for
+`hex-determinant-theory` is the theory companion of
 [`hex-determinant`](https://github.com/leanprover/hex-determinant). It identifies
 the executable Leibniz determinant with Mathlib's `Matrix.det`, so Mathlib's
 determinant theory transfers to the executable matrices. This library depends
@@ -17,15 +17,15 @@ Add to your `lakefile.toml`:
 
 ```toml
 [[require]]
-name = "hex-determinant-mathlib"
-git = "https://github.com/leanprover/hex-determinant-mathlib.git"
+name = "hex-determinant-theory"
+git = "https://github.com/leanprover/hex-determinant-theory.git"
 rev = "main"
 ```
 
 ```lean
-import HexDeterminantMathlib
+import HexDeterminantTheory
 
-open Hex HexMatrixMathlib
+open Hex HexMatrixTheory
 
 -- The executable Leibniz determinant equals Mathlib's `Matrix.det`.
 #check @det_eq
@@ -106,7 +106,7 @@ theorem desnanot_jacobi {R : Type*} [CommRing R] {n : ℕ}
 The Leibniz determinant and its cofactor, adjugate, and Cauchy-Binet theory
 live in [`hex-determinant`](https://github.com/leanprover/hex-determinant); the
 `bareiss = det` headline theorems live in
-[`hex-bareiss-mathlib`](https://github.com/leanprover/hex-bareiss-mathlib).
+[`hex-bareiss-theory`](https://github.com/leanprover/hex-bareiss-theory).
 
 # Reference manual
 

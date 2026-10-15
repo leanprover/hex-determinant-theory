@@ -6,9 +6,9 @@ Authors: Kim Morrison
 
 module
 
-public import HexMatrixMathlib.Basic
-public import HexMatrixMathlib.Submatrix
-public import HexDeterminantMathlib.DesnanotJacobi
+public import HexMatrixTheory.Basic
+public import HexMatrixTheory.Submatrix
+public import HexDeterminantTheory.DesnanotJacobi
 public import HexBareiss.Bareiss
 public import HexDeterminant
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
@@ -31,7 +31,7 @@ adjugate row-replacement identities (`desnanot_jacobi_deleteRowCol_endpoints`,
 plus the ordered `nMatrix`/`skipIndex2` row-transport helpers used downstream.
 -/
 
-namespace HexMatrixMathlib
+namespace HexMatrixTheory
 universe u v
 variable {R : Type u} {n : Nat}
 
@@ -258,7 +258,7 @@ private theorem equivs_toFinset (n : Nat) :
 
 /-- The executable Leibniz determinant {name}`Hex.Matrix.det` agrees with
 Mathlib's {name}`Matrix.det` of the corresponding matrix
-under {name}`HexMatrixMathlib.matrixEquiv`. This bridge lets a fact about
+under {name}`HexMatrixTheory.matrixEquiv`. This bridge lets a fact about
 {name}`Matrix.det` be discharged by running the executable
 determinant, or lets the executable determinant be analyzed with Mathlib's
 determinant theory. -/
@@ -444,7 +444,7 @@ theorem desnanot_jacobi_deleteRowCol_endpoints [CommRing R]
   exact hdj
 
 /-- Desnanot-Jacobi for an arbitrary pair of rows and columns, expressed as a
-row/column reindexing of a Hex matrix and proved in the Mathlib bridge layer.
+row/column reindexing of a Hex matrix and proved in the theory layer.
 
 Consumers choose `row` and `col` so that their two distinguished rows and
 columns are sent to `0` and `Fin.last`; the four one-row minors and the
@@ -1504,4 +1504,4 @@ theorem ordered_four_cofactorRowPairing_p3_q_eq_pow_mul_nDet
     (Hex.Matrix.det_setRow_eq_cofactorRowPairing M r3 B[q]).symm]
   exact det_setRow_q B p1 p3 q (Nat.lt_trans h12 h23) h3q
 
-end HexMatrixMathlib
+end HexMatrixTheory

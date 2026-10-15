@@ -6,8 +6,8 @@ Authors: Kim Morrison
 
 module
 
-public import HexDeterminantMathlib.CoreTransport
-import all HexDeterminantMathlib.CoreTransport
+public import HexDeterminantTheory.CoreTransport
+import all HexDeterminantTheory.CoreTransport
 
 public section
 
@@ -25,7 +25,7 @@ the position of a basis-vector row `q`, the arbitrary-row form
 `det_plucker_three_term_basisVec_of_ne` (with its diagonal `q = p_t` cases).
 -/
 
-namespace HexMatrixMathlib
+namespace HexMatrixTheory
 universe u v
 variable {R : Type u} {n : Nat}
 theorem ordered_four_det_mul_det_setRow_setRow_eq_cofactorRowPairing_mul_sub
@@ -1510,4 +1510,4 @@ theorem desnanot_jacobi_borderedMinor [CommRing R]
       Hex.Matrix.det (Hex.Matrix.borderedMinor source k hk
         (⟨k, Nat.lt_trans hj j.isLt⟩ : Fin n) j)) * hsign_sq
 
-end HexMatrixMathlib
+end HexMatrixTheory

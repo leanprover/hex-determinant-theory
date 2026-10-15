@@ -1,6 +1,6 @@
-# hex-determinant-mathlib (depends on hex-determinant + hex-bareiss + hex-matrix-mathlib + Mathlib)
+# hex-determinant-theory (depends on hex-determinant + hex-bareiss + hex-matrix-theory + Mathlib)
 
-Mathlib layer for `hex-determinant`: proves that our executable Leibniz
+Theory layer for `hex-determinant`: proves that our executable Leibniz
 determinant corresponds to Mathlib's `Matrix.det`, assembles the Desnanot-Jacobi
 identity in the bordered-minor form the Bareiss correctness proof consumes, and
 proves the unrestricted three-term Grassmann-Plücker relation (which nothing in
@@ -16,8 +16,8 @@ Through `det_eq`, Mathlib determinant theorems (Cramer's rule, Cauchy-Binet,
 adjugate identities) transfer to our executable determinant.
 
 The correspondence theorem is coefficient-generic. `MvPoly` obtains the
-required Mathlib `CommRing` from `HexMvPolyMathlib`, and `RationalFn` obtains a
-Mathlib `Field` from `HexRationalFnMathlib`, so those carrier specializations
+required Mathlib `CommRing` from `HexMvPolyTheory`, and `RationalFn` obtains a
+Mathlib `Field` from `HexRationalFnTheory`, so those carrier specializations
 need no new determinant lemma. There is currently no global Mathlib `CommRing`
 instance for executable `DensePoly`; the computational carrier coverage does
 not wait for that separate bridge. Carrier conformance adds no specialized
@@ -29,7 +29,7 @@ A closed Mathlib determinant goal is discharged by rewriting through `det_eq`
 and running the executable Leibniz determinant in the kernel:
 
 ```lean
-open Hex Hex.Matrix HexMatrixMathlib
+open Hex Hex.Matrix HexMatrixTheory
 
 def A : _root_.Matrix (Fin 3) (Fin 3) ℤ :=
   !![2, 0, 1; 1, 3, 2; 0, 1, 1]
@@ -59,11 +59,11 @@ delegation to the unexposed `Array.map` loop stalls across a module boundary.
 
 ## Module layout and export chain
 
-Everything lives in the `HexMatrixMathlib` namespace, except `desnanot_jacobi`,
+Everything lives in the `HexMatrixTheory` namespace, except `desnanot_jacobi`,
 which is in the root namespace because it is upstream Mathlib content. Two
-sub-namespaces sit inside it: `HexMatrixMathlib.PermutationVector` (the
+sub-namespaces sit inside it: `HexMatrixTheory.PermutationVector` (the
 permutation-sign transport, including `toPerm`, `equivs` and
-`detSign_eq_permSign`) and `HexMatrixMathlib.OrderedFourShift` (the cycle
+`detSign_eq_permSign`) and `HexMatrixTheory.OrderedFourShift` (the cycle
 helpers for the four-row transport).
 
 | module | contents |
@@ -73,14 +73,14 @@ helpers for the four-row transport).
 | `CorePlucker` | the three-term Grassmann-Plücker assembly and the Bareiss bordered-minor Desnanot-Jacobi specialisation |
 | `Core` | re-exports `CoreTransport` and `CorePlucker` |
 
-The umbrella `HexDeterminantMathlib.lean` imports `Core` only. `DesnanotJacobi`
+The umbrella `HexDeterminantTheory.lean` imports `Core` only. `DesnanotJacobi`
 reaches it transitively, through `CoreTransport`'s `public import`, so
 `desnanot_jacobi` *is* part of the umbrella's export surface even though no
 module names it in an import list next to `Core`. That chain is load-bearing:
 `DesnanotJacobi` has no other importer, so dropping the `public` from
 `CoreTransport`'s import of it would silently remove `desnanot_jacobi` from the
 umbrella's export surface. The module would still exist and stay directly
-importable as `HexDeterminantMathlib.DesnanotJacobi`, which is exactly what
+importable as `HexDeterminantTheory.DesnanotJacobi`, which is exactly what
 makes the regression easy to miss.
 
 `DesnanotJacobi.lean` was copied from commit `bbe9ab491bc1` of
@@ -177,8 +177,8 @@ last, leaving the previous leading principal minor as the interior.
 determinant-preserving, and `desnanot_jacobi_borderedMinor_reindex` is the
 intermediate statement in reindexed Mathlib coordinates.
 
-Consumers: `HexBareissMathlib/Bareiss.lean` (twice) and
-`HexGramSchmidtMathlib/Int/Augmented.lean`.
+Consumers: `HexBareissTheory/Bareiss.lean` (twice) and
+`HexGramSchmidtTheory/Int/Augmented.lean`.
 `exactQuot_borderedMinor_of_mul_eq` packages the resulting product identity as
 the `hexact` premise of `Hex.Matrix.stepMatrixWith_borderedMinor_update` for an
 arbitrary coefficient type equipped with an exact quotient operation; it takes
@@ -272,7 +272,7 @@ The statement above is not proved here, but it does elaborate at current `main`,
 and the formula was checked by kernel evaluation over `ℤ` at
 `(k, m) = (1, 1)`, `(1, 2)` and `(2, 1)` before being written down.
 
-**Proposed home.** A new `HexDeterminantMathlib/Sylvester.lean`, stated over
+**Proposed home.** A new `HexDeterminantTheory/Sylvester.lean`, stated over
 Mathlib matrices with no Hex dependency, following the `DesnanotJacobi.lean`
 precedent of holding pure-Mathlib content pending an upstream contribution, and
 re-exported by a `public import` from `CoreTransport` so it reaches the

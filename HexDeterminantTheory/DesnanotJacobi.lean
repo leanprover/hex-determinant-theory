@@ -9,7 +9,7 @@ Copyright (c) 2026 Slava Naprienko. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Slava Naprienko
 
-Inlined into hex-determinant-mathlib from
+Inlined into hex-determinant-theory from
 https://github.com/leanprover-community/mathlib4/pull/37716
 ("feat(LinearAlgebra/Matrix/Determinant): Desnanot-Jacobi identity",
 authored by Slava Naprienko, commit `bbe9ab491bc1`). The proof was

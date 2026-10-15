@@ -6,12 +6,12 @@ Authors: Kim Morrison
 
 module
 
-public import HexDeterminantMathlib.Core
+public import HexDeterminantTheory.Core
 
 public section
 
 /-!
-The `HexDeterminantMathlib` library is the Mathlib bridge for `hex-determinant`.
+The `HexDeterminantTheory` library is the theory companion of `hex-determinant`.
 It connects the executable Leibniz determinant `Hex.Matrix.det` to Mathlib's
 `Matrix.det` (`det_eq`), together with the permutation-sign transport, the
 Desnanot-Jacobi bordered-minor identity used by the Bareiss correctness proof,
