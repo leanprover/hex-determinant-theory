@@ -9,17 +9,17 @@ leanOptions = [
 [[require]]
 name = "HexMatrixTheory"
 git = "https://github.com/leanprover/hex-matrix-theory.git"
-rev = "v0.10.0"
+rev = "v0.11.0"
 
 [[require]]
 name = "HexDeterminant"
 git = "https://github.com/leanprover/hex-determinant.git"
-rev = "v0.10.0"
+rev = "v0.11.0"
 
 [[require]]
 name = "HexBareiss"
 git = "https://github.com/leanprover/hex-bareiss.git"
-rev = "v0.10.0"
+rev = "v0.11.0"
 
 [[require]]
 name = "mathlib"
